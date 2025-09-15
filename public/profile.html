@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - AAF Demo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<ul>
+    <li><a href="/">Home</a></li>
+    <li><a href="https://aaf.edu.au/about/">About</a></li>
+    <li><a href="https://aaf.edu.au/contact-us/">Contact</a></li>
+    <li style="float:right"><a class="active" href="/logout">Logout</a></li>
+</ul>
+<div class="container">
+    <header>
+        <h1>Your Profile</h1>
+        <nav>
+            <a href="/">← Home</a>
+            <a href="/logout">Logout</a>
+        </nav>
+    </header>
+    <main>
+        <div class="profile-card">
+            <h2>User Information</h2>
+            <div id="user-info">
+                <p>Loading profile information...</p>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script>
+    // Fetch user data from API
+    fetch('/api/user')
+        .then(response => response.json())
+        .then((user, profile) => {
+            const userInfoDiv = document.getElementById('user-info');
+            userInfoDiv.innerHTML = `
+                    <div class="user-details">
+                        <div class="user-field">
+                            <label>Display Name:</label>
+                            <span>${user.displayName || 'Not provided'}</span>
+                        </div>
+                        <div class="user-field">
+                            <label>Given Name:</label>
+                            <span>${user.profile.name.givenName || 'Not provided'}</span>
+                        </div>
+                        <div class="user-field">
+                            <label>Family Name:</label>
+                            <span>${user.profile.name.familyName || 'Not provided'}</span>
+                        </div>
+                        <div class="user-field">
+                            <label>Email:</label>
+                            <span>${user.email || 'Not provided'}</span>
+                        </div>
+                        <div class="user-field">
+                            <label>Provider:</label>
+                            <span>${user.provider || 'Unknown'}</span>
+                        </div>
+                        <div class="user-field">
+                            <label>User ID:</label>
+                            <span>${user.id || 'Not provided'}</span>
+                        </div>
+                    </div>
+                    <details class="raw-data">
+                        <summary>Show Raw Profile Data</summary>
+                        <pre>${JSON.stringify(user, null, 2)}</pre>
+                    </details>
+                `;
+        })
+        .catch(error => {
+            console.error('Error fetching user data:', error);
+            document.getElementById('user-info').innerHTML = '<p class="error">Error loading profile information.</p>';
+        });
+</script>
+</body>
+</html>

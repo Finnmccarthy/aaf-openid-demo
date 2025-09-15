@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - AAF Demo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<ul>
+    <li><a href="/">Home</a></li>
+    <li><a href="https://aaf.edu.au/about/">About</a></li>
+    <li><a href="https://aaf.edu.au/contact-us/">Contact</a></li>
+    <li style="float:right"><a class="active" href="/auth/aaf">Login</a></li>
+</ul>
+<div class="container">
+    <header>
+        <h1>Login</h1>
+    </header>
+    <main>
+        <div class="login-card">
+            <h2>Authentication Required</h2>
+            <p>Please authenticate using your Australian Access Federation credentials to continue.</p>
+            <div class="login-options">
+                <a href="/auth/aaf" class="btn btn-primary btn-large">
+                    <img src="/assets/aaf-icon.png" alt="Lock" class="btn-icon">
+                    Login with Australian Access Federation
+                </a>
+            </div>
+            <div class="help-text">
+                <p><small>You will be redirected to your institution's login page to complete authentication.</small></p>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AAF OpenID Connect Demo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<ul>
+    <li><a href="/">Home</a></li>
+    <li><a href="https://aaf.edu.au/about/">About</a></li>
+    <li><a href="https://aaf.edu.au/contact-us/">Contact</a></li>
+    <li style="float:right"><a class="active" href="/auth/aaf">Login</a></li>
+</ul>
+<div class="container">
+    <header>
+        <h1>AAF OpenID Connect Demo</h1>
+    </header>
+    <main>
+        <div class="welcome-card">
+            <h2>Welcome!</h2>
+            <p>This is a demonstration of Australian Access Federation (AAF) OpenID Connect authentication built on Node.js.</p>
+            <div class="login-options">
+                <a href="/auth/aaf" class="btn btn-primary btn-large">
+                    <img src="/assets/aaf-icon.png" alt="Lock" class="btn-icon">
+                    Login with Australian Access Federation
+                </a>
+            </div>
+            <div class="help-text">
+                <p><small>You will be redirected to your institution's login page to complete authentication.</small></p>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>
