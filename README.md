@@ -1,7 +1,7 @@
 
 # AAF OIDC Demo
 
-A simple demo OIDC app to demostrate how to add AAF authentication to your NodeJS web-app using Passport.
+A simple demo OIDC app to demonstrate how to add AAF authentication to your Node.js web-app using Passport.
 Developed for the RSAA25 conference.
 
 Further details on setting up an AAF OpenID connect service https://tutorials.aaf.edu.au/openid-connect-series/
@@ -21,7 +21,7 @@ Add service details to `.env`. See Environment Variables for more details.
 
 
 
-Install npm dependecies and start the app
+Install npm dependencies and start the app
 
 ```bash
   npm install
